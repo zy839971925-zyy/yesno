@@ -724,6 +724,50 @@ kbd {font:500 12px var(--mono);padding:4px 9px;border-radius:7px;background:var(
   #builder .vrow {min-height:31px}
 }
 
+/* Studio relay: a quiet paper/ink shell with one cobalt action color
+   and mint reserved for the assistant. The sticker palette is untouched. */
+:root{--bg:#f4f5f8;--faint:#646b7a;--well:#f8f9fc;--assist:#075c4b;--assist-bg:#e0f3e9;--assist-edge:#aacdbd;--assist-ink:#193c36}
+:root[data-theme=dark]{--bg:#11141b;--surface:#1b202a;--well:#151a23;--assist:#a2edcb;--assist-bg:#18372d;--assist-edge:#355849;--assist-ink:#d4e5dc}
+.studioStrip{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:18px 0 11px}
+.studioStrip+.stage{margin-top:0}
+.workspaceID{display:flex;align-items:center;gap:10px;color:var(--muted);font:600 11px/1.4 var(--mono);letter-spacing:.08em}
+.workspaceID:before{content:"";width:20px;height:7px;border-block:1px solid currentColor}
+#aiOpen{min-height:40px;padding-inline:13px;background:var(--assist-bg);color:var(--assist);border:1px solid var(--assist-edge);border-radius:100px;font-size:13px}
+#aiOpen .ico:last-child{width:14px;transition:transform .28s var(--ease)}
+@media(hover:hover){#aiOpen:hover .ico:last-child{transform:translateX(3px)}#aiOpen:hover{box-shadow:0 2px 9px #163a3116}}
+#assistant{width:min(485px,calc(100% - 24px));border:1px solid var(--line);max-height:calc(100dvh - 24px);scrollbar-width:thin}
+#assistant .dialogHead{padding:19px 20px 14px;align-items:flex-start;border:0}
+.aiKicker{display:flex;align-items:center;gap:7px;color:var(--assist);font:650 10px/1.25 var(--mono);letter-spacing:.13em;margin-bottom:7px}
+.aiKicker:before{content:"";width:9px;height:9px;border:2px solid currentColor;border-radius:3px;transform:rotate(45deg)}
+.relayMark{width:64px;height:44px;position:relative;flex:none;margin-left:auto;align-self:center;isolation:isolate}
+.relayMark i,.relayMark b{position:absolute;display:grid;place-items:center;width:33px;height:33px;box-shadow:0 3px 5px #102d2720;border-radius:9px;transition:transform .55s var(--spring)}
+.relayMark i{left:4px;top:1px;background:#3446ae;color:#fff;font:650 16px var(--mono);transform:rotate(-11deg)}
+.relayMark b{right:5px;bottom:1px;background:#a8ebc8;color:#124232;font:840 22px Inter,sans-serif;transform:rotate(12deg);outline:2px solid var(--surface)}
+#assistant[data-carried=true] .relayMark i{transform:translate(4px,2px) rotate(-21deg)}
+#assistant[data-carried=true] .relayMark b{transform:translate(-1px,-3px) rotate(4deg)}
+#assistant .dialogHead .push{margin-left:3px}
+#assistant[data-carried=true] .aiSteps>li:first-child:before{content:"✓"}
+#assistant[data-carried=true] .aiSteps>li:nth-child(2):before{box-shadow:0 0 0 3px var(--assist-bg)}
+#assistant h2{font-size:clamp(20px,4.8vw,25px);letter-spacing:-.035em}
+.aiSteps{list-style:none;counter-reset:ai-step;margin:0 20px 17px;padding:0}
+.aiSteps>li{position:relative;counter-increment:ai-step;padding:8px 0 14px 37px}
+.aiSteps>li:not(:last-child):after{content:"";position:absolute;left:12px;top:36px;bottom:-6px;width:1px;background:var(--assist-edge)}
+.aiSteps>li:before{content:"0" counter(ai-step);position:absolute;top:8px;left:0;width:25px;height:25px;display:grid;place-items:center;border:1px solid var(--assist-edge);border-radius:8px;background:var(--assist-bg);color:var(--assist);font:600 11px var(--mono)}
+.aiSteps h3{font-size:15px;line-height:25px}
+.aiSteps p{color:var(--muted);font-size:13px;line-height:1.65;margin:4px 0 10px}
+.aiSteps button{min-height:41px;border-radius:10px;white-space:normal;text-align:center;line-height:1.35}
+#aiCopy{border:1px solid var(--assist-edge);color:var(--assist);background:var(--assist-bg)}
+#aiInput,#aiPrompt{display:block;width:100%;min-height:66px;max-height:25dvh;resize:vertical;margin:9px 0;padding:10px 12px;border-radius:9px;background:var(--well);color:var(--text);border:1px solid var(--line);font:13px/1.55 var(--mono)}
+#assistant textarea:focus{outline:2px solid var(--assist);outline-offset:1px}
+.aiFoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.aiFoot button:last-child:not(:first-child){color:var(--muted)}
+#aiStatus{min-height:1.5em;margin:6px 0 0;font-size:12px}
+#aiStatus[data-error=true]{color:#a23534}[data-theme=dark] #aiStatus[data-error=true]{color:#ffaaa3}
+#aiManual{width:100%;min-height:40px;background:var(--well);border-top:1px solid var(--line);color:var(--muted);border-radius:0}
+.relayChip{position:fixed;z-index:10;pointer-events:none;display:grid;place-items:center;overflow:hidden;border-radius:18px;border:1px solid var(--assist-edge);background:var(--surface);box-shadow:0 10px 36px #18233a25;contain:strict;transform-origin:center}
+.relayChip canvas{width:87%;height:87%;object-fit:contain}
+.relayEcho{position:absolute;inset:9px;border-radius:13px;pointer-events:none;border:1.5px solid var(--assist);opacity:0}
+@media(max-width:620px){.studioStrip{margin:10px 0 8px}.workspaceID{font-size:10px}#aiOpen{min-height:38px}.aiSteps{margin-inline:15px}#assistant .dialogHead{padding-inline:15px}.aiSteps>li{padding-left:32px}}
+@media(prefers-reduced-motion:reduce){.relayChip,.relayEcho{display:none}}
 </style>
 </head>
 <body>
@@ -914,6 +958,9 @@ kbd {font:500 12px var(--mono);padding:4px 9px;border-radius:7px;background:var(
   </div>
 </header>
 <main class="shell">
+  <div class="studioStrip"><span class="workspaceID">STICKER STUDIO</span>
+    <button id="aiOpen" aria-haspopup="dialog" aria-controls="assistant"><svg class="ico" aria-hidden="true"><use href="#i-sparkles"/></svg><span data-label="assist"></span><svg class="ico" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+  </div>
   <div class="stage">
     <section class="panel editor" data-mode="visual" aria-labelledby="editorTitle">
       <div class="bar">
@@ -1053,6 +1100,17 @@ kbd {font:500 12px var(--mono);padding:4px 9px;border-radius:7px;background:var(
     <button id="copySample"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-label="copyCode"></span></button>
     <button class="primary" id="apply"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-label="apply"></span></button>
   </div>
+</dialog>
+<dialog id="assistant" class="sheet" aria-labelledby="aiTitle">
+  <div class="dialogHead"><div><span class="aiKicker" lang="en">SCRIPT RELAY</span><h2 id="aiTitle" data-label="assist"></h2></div><div class="relayMark" aria-hidden="true"><i>‹/›</i><b>✓</b></div><button class="square push" data-close data-hint="close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <ol class="aiSteps"><li><h3 data-label="aiAsk"></h3><p data-label="aiAskHelp"></p>
+    <button id="aiCopy"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-label="copyAI"></span></button>
+    <textarea id="aiPrompt" readonly hidden data-hint="copyAI"></textarea></li>
+    <li><h3 data-label="aiTry"></h3><p data-label="aiTryHelp"></p>
+    <textarea id="aiInput" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="aiStatus"></textarea>
+    <div class="aiFoot"><button id="aiRun" class="primary"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg><span data-label="aiPasteRun"></span></button><button id="aiClear" data-label="aiClear" hidden></button></div>
+    <p role="status" aria-live="polite" id="aiStatus"></p></li></ol>
+  <button id="aiManual"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span data-label="manual"></span></button>
 </dialog>
 <dialog id="shortcuts" class="sheet" aria-labelledby="keyTitle">
   <div class="dialogHead"><h2 id="keyTitle"><svg class="ico" aria-hidden="true"><use href="#i-keyboard"/></svg><span data-label="keys"></span></h2><button class="square push" data-close data-hint="close"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -1516,6 +1574,11 @@ const clamp=(value,low,high)=>Math.min(high,Math.max(low,value))
 const apple=/Mac|iPad|iPhone/.test(navigator.platform), mod=apple?'⌘':'Ctrl'
 const period=()=>Number($('period').value)
 const dict={
+  assist:['AI 辅助制作','AI script assistant'],aiAsk:['让 AI 了解你的想法','Describe your idea to AI'],
+  aiAskHelp:['复制提示词到你常用的 AI。它会先问你想做什么，再按工坊手册给出完整脚本。','Copy the prompt into your AI chat. It will ask what you want to make, then return a complete Studio script.'],
+  aiTry:['带回脚本，看它动起来','Bring the script back to life'],
+  aiTryHelp:['复制 AI 的代码，再点下方按钮。也可以手动粘贴；成功后可撤销。','Copy the AI’s code, then use the button below. Manual paste also works; importing is undoable.'],
+  aiPasteRun:['从剪贴板粘贴并预览','Paste & preview'],aiRun:['预览这段脚本','Preview this script'],aiClear:['清空输入','Clear input'],
   nest:['嵌套','Nest'],inside:['进入','Edit'],whole:['整体','All'],parent:['回到上一层','Parent layer'],
   detach:['移除当前层及其子层，可撤销','Remove this layer and its children (undoable)'],
   returnRoot:['返回整体 · 始终导出完整作品','Back to full sticker · exports always include all layers'],
@@ -1548,7 +1611,7 @@ const dict={
   APNG:['保留完整色彩与透明度，支持 60 或 120 帧/秒。','Full color and transparency at 60 or 120 fps.'],
   PNG:['保存预览中的当前帧，保留透明背景。','Save the current frame on a transparent background.'],
   close:['关闭','Close'],cancel:['取消导出','Cancel export'],copied:['已复制','Copied'],
-  copyHelp:['AI 提示词包含完整手册，粘贴给 AI 后补充你的创意即可。','The AI prompt includes the entire manual. Paste it into your AI chat and describe the sticker you want.'],
+  copyHelp:['提示词包含完整手册。发给 AI 后，它会先询问你想要的效果。','The prompt includes the whole manual. Your AI will ask what effect you want first.'],
   copyManual:['复制完整手册','Copy full manual'],empty:['没有匹配的函数或说明','No matching functions or descriptions'],
   ready:['脚本就绪','Ready'],working:['正在更新预览…','Updating preview…'],rendering:['正在导出','Exporting'],
   seek:['播放位置','Playback position'],snapshot:['保留上次有效预览','Last valid preview'],invalid:['等待有效脚本','Waiting for a valid script'],
@@ -1618,6 +1681,7 @@ async function copyText(btn,value){
   }
   if(copied){flashCheck(btn);toast(text('copied'))}
   else toast(tr('无法访问剪贴板，请手动复制。','Clipboard unavailable. Please copy manually.'),true)
+  return copied
 }
 // A single tooltip follows keyboard focus or a fine pointer, including inside modal dialogs.
 let hintTimer
@@ -1643,7 +1707,7 @@ for(const name of ['pointerout','focusout','pointerdown','keydown','scroll'])doc
 function setTheme(dark,transition=false){
   const change=()=>{
     root.dataset.theme=dark?'dark':'light'
-    one('meta[name=theme-color]').content=dark?'#101117':'#f5f6fa'
+    one('meta[name=theme-color]').content=dark?'#11141b':'#f4f5f8'
     swapIcon($('theme'),dark?'sun':'moon');hint($('theme'),dark?'light':'dark')
   }
   if(transition&&!reduce.matches&&document.startViewTransition)document.startViewTransition(change)
@@ -1764,10 +1828,14 @@ function openManual(functions=false){
 $('docsBtn').onclick=()=>openManual()
 $('functions').onclick=()=>openManual(true)
 $('find').oninput=filterManual
-$('copyAI').onclick=()=>copyText($('copyAI'),tr(
-  '请按照以下 YES/NO 表情脚本手册，把我的创意写成一段可以直接运行的脚本。严格使用手册定义的函数和语法，每个表达式写在一行，最后一条表达式返回表情。仅输出脚本，不要 Markdown 标记或解释。默认循环时长为 '+period()+' 秒。\n\n',
-  'Write a runnable YES/NO sticker script for my idea using only the functions and syntax in the reference below. Use one line per expression, end with a sticker, and return just the script with no Markdown or explanations. Loop length: '+period()+' s.\n\n'
-)+manual+tr('\n我的创意：','\nMy idea: '))
+// No key, service or project data is sent to an AI. The user carries the local language contract.
+function assistantPrompt(){
+  return tr(
+    '你是 YES/NO 动态表情工坊的脚本搭档。第一轮先问我想做什么效果（角色、举牌或嵌套关系、动作节奏），等我回答，不要先写代码。收到回答后只输出一份完整可运行的 YES/NO DSL 脚本，无解释、无 Markdown、无占位符。只使用下面手册中的函数和素材；每个表达式一行，最后一个表达式必须得到表情，不可写 JavaScript 或 HTML。如果想法超出手册，先说明最接近的可行方案，等我确认。默认循环 '+period()+' 秒。',
+    'You are my YES/NO Sticker Studio scripting partner. First ask what effect I want (character, sign or nested layers, motion and rhythm). Wait for my reply; do not write code yet. Then output one complete runnable YES/NO DSL script only: no prose, Markdown or placeholders. Use only functions and assets in the reference below. Use one expression per line and end with a sticker. No JavaScript or HTML. If the idea is outside the language, offer a feasible alternative and wait for confirmation. The loop is '+period()+' s.'
+  )+'\n\n'+manual
+}
+$('copyAI').onclick=()=>copyText($('copyAI'),assistantPrompt())
 $('copyManual').onclick=()=>copyText($('copyManual'),manual)
 $('copyCode').onclick=()=>copyText($('copyCode'),src.value)
 
@@ -1991,6 +2059,14 @@ function update(version,typing=false){
   }
   let o,i=0,full
   const nested=visualMode&&path.length&&model
+  if(!nested&&preparedImport?.source===src.value&&preparedImport.rate===+$('rate').value&&preparedImport.loop===period()){
+    accept(preparedImport.scene,preparedImport.bounds,null);return
+  }
+  function accept(scene,bounds,whole){
+    overview=whole;art=scene;view=bounds;ok=true;last=0
+    cv.style.height=clamp((view[2]-view[0])/(view[3]-view[1]),1,1.42)*98+'%'
+    describe();paint();scheduleFrame()
+  }
   try{
     fuel=50000;o=graph(compile(src.value))
     if(nested){
@@ -2012,9 +2088,7 @@ function update(version,typing=false){
         if(i<n&&performance.now()-start>7){setTimeout(measure,0);return}
       }
       if(!isFinite(bounds[0]))fail('Nothing visible. Check the scale or add a sticker.')
-      overview=full;art=o;view=bounds;ok=true;last=0
-      cv.style.height=clamp((view[2]-view[0])/(view[3]-view[1]),1,1.42)*98+'%'
-      describe();paint();scheduleFrame()
+      accept(o,bounds,full)
     }catch(e){report(e)}
   }
   measure()
@@ -2180,7 +2254,8 @@ const thumbWatcher=new IntersectionObserver(entries=>{
   if(!building)processThumbs()
 },{rootMargin:'120px'})
 function applyCard(card){
-  replaceScript(card.script)
+  const origin=card.canvas.getBoundingClientRect()
+  replaceScript(card.script);relayMotion(origin,card.canvas)
   if(one('.stage').getBoundingClientRect().top<-90||small.matches){
     one('.stage').scrollIntoView({behavior:reduce.matches?'instant':'smooth',block:'start'})
   }
@@ -2426,6 +2501,8 @@ function language(){
     if(card.caption.scrollWidth>card.caption.clientWidth)card.button.dataset.info=card.name
     else delete card.button.dataset.info
   }
+  $('aiInput').placeholder=tr('在这里粘贴完整脚本…','Paste the complete script here…')
+  $('aiInput').setAttribute('aria-label',text('aiTry'));syncAssistant()
   buildManual();buildChips();galleryControls();describe();caret();syncVisual(true)
 }
 $('lang').onclick=()=>{
@@ -2731,20 +2808,30 @@ function activeScript(next){
   layerAt(copy,path.slice(0,-1))[path.at(-1)].child=next
   return composeTree(copy)
 }
-function layerTransition(direction){
+function handOrigin(side){
+  if(!side)return null
+  const hand=targets.find(el=>el.dataset.hand===side&&!el.hidden)
+  if(!hand)return null
+  const h=hand.getBoundingClientRect(),r=cv.getBoundingClientRect()
+  return r.width&&r.height?clamp((h.left+h.width/2-r.left)/r.width*100,0,100)+'% '+clamp((h.top+h.height/2-r.top)/r.height*100,0,100)+'%':null
+}
+function layerTransition(direction,anchor){
   const forward=direction>0
-  const origin=direction?forward?'60% 55%':'50% 50%':'50% 50%'
+  const origin=anchor||(!direction?'50% 50%':forward?'60% 55%':'50% 50%')
   animate(cv,[{opacity:.25,transformOrigin:origin,transform:forward?'scale(.68)':'scale(1.14)'},{opacity:1,transformOrigin:origin,transform:'none'}],480,'--spring')
   for(const [i,row] of all('#builder .vrow').entries()){
     animate(row,[{opacity:.15,transform:'translateX('+(forward?20:-20)+'px)'},{opacity:1,transform:'none'}],360,'--ease',i*28)
   }
   enter($('trail'),0,3)
+  const crumb=one('#crumbs [aria-current]')
+  if(crumb)animate(crumb,[{opacity:.25,transform:'translateX('+(forward?8:-8)+'px)'},{opacity:1,transform:'none'}],250)
   if(path.length)pop($('whole'))
 }
 function navigateTo(steps){
   const delta=steps.length-path.length
+  const side=delta>0?steps[path.length]:path[steps.length],anchor=delta>0?handOrigin(side):null
   path=steps;editingHand=null
-  scheduleUpdate(true);layerTransition(delta)
+  scheduleUpdate(true);layerTransition(delta,anchor||handOrigin(side))
 }
 function nest(side){
   const steps=path.concat(side)
@@ -2753,7 +2840,8 @@ function nest(side){
   const yes=hand.badge[0]==='y'
   hand.badge=yes?'yBadge':'nBadge'
   hand.child=fromScript(yes?'yes':'no')
-  if(changeModel(next,steps))layerTransition(1)
+  const anchor=handOrigin(side)
+  if(changeModel(next,steps))layerTransition(1,anchor)
 }
 function removeLayer(){
   const parent=path.slice(0,-1),copy=structuredClone(tree)
@@ -3150,8 +3238,129 @@ src.addEventListener('keydown',e=>{
 })
 for(const type of ['blur','pointerdown','scroll','compositionstart'])src.addEventListener(type,hideSuggestions)
 
+
+// Request clipboard access only from a button, never on load. Validate the complete
+// loop in the existing DSL before touching the user's document or undo history.
+let aiGeneration=0, aiBusy=false, preparedImport=null
+function aiMessage(message='',error=false){
+  const el=$('aiStatus');el.textContent=message;el.dataset.error=String(error)
+}
+function syncAssistant(){
+  const filled=!!$('aiInput').value.trim()
+  one('span',$('aiRun')).textContent=text(filled?'aiRun':'aiPasteRun')
+  $('aiClear').hidden=!$('aiInput').value
+  $('aiRun').disabled=aiBusy
+  $('aiRun').setAttribute('aria-busy',String(aiBusy))
+}
+function cancelAssistant(){aiGeneration++;aiBusy=false;syncAssistant()}
+function openAssistant(){
+  cancelAssistant();aiMessage();$('aiPrompt').hidden=true;delete $('assistant').dataset.carried
+  showPanel($('assistant'))
+  for(const [i,step] of all('#assistant li').entries())enter(step,45+i*60,7)
+  for(const [i,mark] of all('.relayMark>*').entries())animate(mark,[{opacity:0,translate:(i?'-10px':'8px')+' 8px',scale:.74},{opacity:1,translate:'0 0',scale:1}],440,'--pop',65+i*70)
+  $('aiCopy').focus({preventScroll:true})
+}
+$('aiOpen').onclick=openAssistant
+$('aiCopy').onclick=async()=>{
+  const prompt=assistantPrompt()
+  const copied=await copyText($('aiCopy'),prompt)
+  if(!$('assistant').open)return
+  if(copied){$('assistant').dataset.carried='true';enter(all('#assistant li')[1],0,3)}
+  else {
+    const box=$('aiPrompt');box.value=prompt;box.hidden=false;box.focus();box.select()
+  }
+}
+$('aiManual').onclick=()=>{closePanel($('assistant'),true);openManual()}
+$('aiClear').onclick=()=>{cancelAssistant();$('aiInput').value='';aiMessage();syncAssistant();$('aiInput').focus()}
+$('aiInput').oninput=()=>{cancelAssistant();aiMessage()}
+$('assistant').addEventListener('close',()=>{cancelAssistant();if(ok)scheduleFrame()})
+function extractScript(raw){
+  if(raw.length>32000)throw Error(tr('回复太长，请只复制代码。','Reply is too long. Copy only the script.'))
+  const value=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim()
+  if(!value)throw Error(tr('没有读到文字，请先复制脚本，或在输入框中粘贴。','No text found. Copy the script or paste it into the field.'))
+  const fence=/^ {0,3}(?:\x60{3,}|~{3,})/
+  const lines=value.split('\n'),open=lines.findIndex(line=>fence.test(line))
+  if(open<0)return value
+  const marker=lines[open].trimStart().match(/^(\x60{3,}|~{3,})/)[1]
+  const closing=lines.findIndex((line,i)=>i>open&&new RegExp('^ {0,3}'+marker[0]+'{'+marker.length+',}\\s*$').test(line))
+  if(closing<0||lines.slice(closing+1).some(line=>fence.test(line)))throw Error(tr('请复制一个完整代码块，而不是多个方案或半段代码。','Copy one complete code block, not multiple alternatives or a partial block.'))
+  const code=lines.slice(open+1,closing).join('\n').trim()
+  if(!code)throw Error(tr('代码块为空。','The code block is empty.'))
+  return code
+}
+const aiActive=id=>id===aiGeneration&&$('assistant').open&&!$('assistant').classList.contains('leaving')
+async function runAssistant(){
+  if(aiBusy)return
+  const id=++aiGeneration,field=$('aiInput'),origin=$('aiRun').getBoundingClientRect()
+  aiBusy=true;syncAssistant()
+  try{
+    let raw=field.value
+    if(!raw.trim()){
+      try{raw=await navigator.clipboard.readText()}
+      catch{if(aiActive(id)){aiMessage(tr('浏览器不能读取剪贴板。请在框内粘贴代码，再点预览。','Clipboard access is unavailable. Paste into the field and choose Preview.'));field.focus()}return}
+      if(!aiActive(id))return
+      if(raw.length<=32000){field.value=raw;syncAssistant()}
+    }
+    const source=extractScript(raw)
+    aiMessage(tr('正在检查脚本和动画…','Checking script and motion…'))
+    const rate=+$('rate').value,loop=period(),n=loop*rate,b=[Infinity,Infinity,-Infinity,-Infinity]
+    fuel=50000;const scene=graph(compile(source))
+    for(let i=0;i<n;){
+      if(!aiActive(id))return
+      const start=performance.now();c=context(measurement);c.resetTransform()
+      do{growBounds(b,plan(scene,i++/rate,false))}while(i<n&&performance.now()-start<6)
+      if(i<n)await new Promise(resolve=>setTimeout(resolve,0))
+    }
+    if(!isFinite(b[0]))fail('Nothing visible. Check the scale or add a sticker.')
+    const still=document.createElement('canvas');still.width=still.height=144
+    render(still,scene,b,0,'',1)
+    if(!aiActive(id))return
+    closePanel($('assistant'),true)
+    if(source!==src.value)preparedImport={source,scene,bounds:b,rate,loop}
+    try{replaceScript(source)}finally{preparedImport=null}
+    field.value='';syncAssistant()
+    if(small.matches)viewport.scrollIntoView({block:'center',behavior:'instant'})
+    relayMotion(origin,still)
+    toast(tr('已载入预览 · 可撤销','Preview loaded · undo available'))
+  }catch(e){
+    if(aiActive(id)){
+      const msg=e instanceof RangeError?'Expression too deep. Reduce nesting.':e.message
+      aiMessage(translateError(msg),true);field.focus()
+    }
+  }finally{if(id===aiGeneration){aiBusy=false;syncAssistant()}}
+}
+$('aiRun').onclick=runAssistant
+$('aiInput').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!e.isComposing){e.preventDefault();runAssistant()}}
+
+// Shared-element ink relay uses the actual sticker. It never enters exported pixels.
+let relayNode=null,echoNode=null
+function relayMotion(origin,frame){
+  relayNode?.remove();echoNode?.remove()
+  if(reduce.matches||!frame||!Element.prototype.animate)return
+  const dest=cv.getBoundingClientRect(),cx=dest.left+dest.width/2,cy=dest.top+dest.height/2
+  if(cy<0||cy>innerHeight||!dest.width)return
+  const sx=origin.left+origin.width/2,sy=origin.top+origin.height/2
+  if(sy>=0&&sy<=innerHeight&&origin.width){
+    const chip=relayNode=document.createElement('div');chip.className='relayChip';chip.setAttribute('aria-hidden','true')
+    const size=Math.min(88,Math.max(46,origin.height))
+    Object.assign(chip.style,{width:size+'px',height:size+'px',left:(cx-size/2)+'px',top:(cy-size/2)+'px'})
+    const copy=document.createElement('canvas');copy.width=copy.height=120;copy.getContext('2d').drawImage(frame,0,0,120,120)
+    chip.append(copy);document.body.append(chip)
+    const dx=sx-cx,dy=sy-cy
+    const anim=animate(chip,[{transform:'translate('+dx+'px,'+dy+'px) scale(.78) rotate(-7deg)',opacity:.35},
+      {offset:.5,transform:'translate('+(dx*.31)+'px,'+(dy*.40-Math.min(34,Math.abs(dx)*.13))+'px) scale(1.05) rotate(4deg)',opacity:1},
+      {transform:'translate(0,0) scale(1.15)',opacity:0}],520)
+    if(anim)anim.onfinish=anim.oncancel=()=>chip.remove();else chip.remove()
+  }
+  const echo=echoNode=document.createElement('i');echo.className='relayEcho';echo.setAttribute('aria-hidden','true');viewport.append(echo)
+  const a=animate(echo,[{opacity:0,transform:'scale(.96)'},{opacity:.55,offset:.4},{opacity:0,transform:'scale(1)'}],480,'--ease',180)
+  if(a)a.onfinish=a.oncancel=()=>echo.remove();else echo.remove()
+}
+
 zh=readSetting('lang')!=='en'
-setTheme(readSetting('theme')==='dark')
+const systemTheme=matchMedia('(prefers-color-scheme: dark)')
+setTheme(readSetting('theme')?readSetting('theme')==='dark':systemTheme.matches)
+systemTheme.addEventListener('change',e=>{if(!readSetting('theme'))setTheme(e.matches)})
 buildGallery()
 src.value=starter();src.setSelectionRange(0,0)
 language()
